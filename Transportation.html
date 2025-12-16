@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transportation Services | TravelPro - Your Journey, Our Priority</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #0d6efd, #6610f2);
+      --secondary-gradient: linear-gradient(135deg, #20c997, #0dcaf0);
+      --accent-gradient: linear-gradient(135deg, #ff6b35, #ff8e53);
+      --dark-gradient: linear-gradient(135deg, #2d3436, #636e72);
+      --glass-bg: rgba(255, 255, 255, 0.12);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+      --shadow-xl: 0 25px 50px rgba(0,0,0,0.25);
+      --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #f3f6fb 0%, #e9ecef 100%);
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-gradient);
+      border-radius: 10px;
+    }
+
+    /* Floating Elements */
+    .floating-element {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 1.2rem 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .navbar.scrolled {
+      padding: 0.8rem 0;
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-brand::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 35px;
+      height: 3px;
+      background: var(--primary-gradient);
+      transition: width 0.4s ease;
+      border-radius: 2px;
+    }
+
+    .navbar-brand:hover::after {
+      width: 100%;
+    }
+
+    .nav-link {
+      font-weight: 600;
+      margin: 0 0.75rem;
+      position: relative;
+      color: #333 !important;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .transport-hero {
+      min-height: 100vh;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(13, 110, 253, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(102, 16, 242, 0.2) 0%, transparent 50%),
+        linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+        url('https://images.unsplash.com/photo-1502877338535-766e1452684a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover, cover, cover, cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .transport-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 2px,
+          rgba(255, 255, 255, 0.03) 2px,
+          rgba(255, 255, 255, 0.03) 4px
+        );
+      animation: scanlines 20s linear infinite;
+    }
+
+    @keyframes scanlines {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(100px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      border: var(--glass-border);
+      border-radius: 35px;
+      padding: 3.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .glass::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+      );
+      animation: shine 8s infinite linear;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      position: relative;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(90deg, #0d6efd, #6610f2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, #0d6efd, #6610f2);
+      opacity: 0.3;
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .typewriter-text {
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      min-height: 60px;
+    }
+
+    /* Counter Dashboard */
+    .counter-dashboard {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 3rem;
+    }
+
+    .counter-item {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .counter-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Service Cards */
+    .transport-card {
+      border: none;
+      border-radius: 30px;
+      background: #fff;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .transport-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--primary-gradient);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    .transport-card:hover::before {
+      opacity: 0.05;
+    }
+
+    .transport-card:hover {
+      transform: translateY(-20px) scale(1.05);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .transport-card-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .transport-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      transition: all 0.4s ease;
+      background: var(--primary-gradient);
+      color: #fff;
+      box-shadow: 0 15px 35px rgba(13, 110, 253, 0.3);
+    }
+
+    .transport-card:hover .transport-icon {
+      transform: rotateY(180deg) scale(1.1);
+      box-shadow: 0 20px 40px rgba(13, 110, 253, 0.4);
+    }
+
+    .transport-icon::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 50%;
+      border: 2px solid rgba(13, 110, 253, 0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.1); opacity: 0; }
+    }
+
+    .price-tag {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .transport-card:hover .price-tag {
+      transform: scale(1.1);
+      box-shadow: 0 10px 25px rgba(13, 110, 253, 0.3);
+    }
+
+    /* Booking Form */
+    .booking-form-container {
+      background: white;
+      border-radius: 30px;
+      padding: 3rem;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--primary-gradient);
+    }
+
+    .form-group-animated {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .form-label {
+      position: absolute;
+      top: -10px;
+      left: 15px;
+      background: white;
+      padding: 0 10px;
+      font-size: 0.9rem;
+      color: #0d6efd;
+      font-weight: 600;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .form-control-animated {
+      width: 100%;
+      padding: 1.2rem 1.5rem;
+      border: 2px solid #e9ecef;
+      border-radius: 15px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #f8f9fa;
+    }
+
+    .form-control-animated:focus {
+      outline: none;
+      border-color: #0d6efd;
+      background: white;
+      box-shadow: 0 5px 20px rgba(13, 110, 253, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Features Section */
+    .feature-box {
+      background: white;
+      border-radius: 25px;
+      padding: 2.5rem;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    .feature-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--primary-gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .feature-box:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-15px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      background: var(--primary-gradient);
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .feature-box:hover .feature-icon {
+      transform: rotate(15deg) scale(1.1);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: 
+        linear-gradient(135deg, rgba(13, 110, 253, 0.95), rgba(102, 16, 242, 0.95)),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      border-radius: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(255,255,255,0.05) 10px,
+          rgba(255,255,255,0.05) 20px
+        );
+      animation: movePattern 20s linear infinite;
+    }
+
+    @keyframes movePattern {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(100px, 100px); }
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: white;
+      border-radius: 25px;
+      padding: 2.5rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      position: relative;
+      margin: 1rem;
+      transition: all 0.4s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 5rem;
+      color: #0d6efd;
+      opacity: 0.1;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .client-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0d6efd;
+      box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+    }
+
+    /* FAQ */
+    .faq-accordion .card {
+      border: none;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .faq-accordion .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .faq-accordion .card-header {
+      background: white;
+      border: none;
+      padding: 1.5rem;
+      cursor: pointer;
+    }
+
+    .faq-accordion .card-body {
+      background: #f8f9fa;
+      border-top: 1px solid #e9ecef;
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 70px;
+      height: 70px;
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 15px 35px rgba(13, 110, 253, 0.4);
+      transition: all 0.3s ease;
+      animation: floatBtn 3s ease-in-out infinite;
+    }
+
+    @keyframes floatBtn {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-15px) rotate(10deg); }
+    }
+
+    .fab:hover {
+      transform: scale(1.2) rotate(180deg);
+      box-shadow: 0 20px 40px rgba(13, 110, 253, 0.6);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #2d3436 0%, #1a1a1a 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary-gradient);
+    }
+
+    .footer-links a {
+      color: #ddd;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      color: #0d6efd;
+      transform: translateX(5px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      
+      .glass {
+        padding: 2rem;
+      }
+      
+      .booking-form-container {
+        padding: 2rem;
+      }
+      
+      .counter-number {
+        font-size: 2.5rem;
+      }
+    }
+
+    /* Loading Animation */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+
+    .loader-spinner {
+      width: 70px;
+      height: 70px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #0d6efd;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loader" id="loader">
+  <div class="loader-spinner"></div>
+</div>
+
+<!-- Floating Action Button -->
+<div class="fab" onclick="openBookingModal()">
+  <i class="fas fa-calendar-alt"></i>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-route me-2"></i>TravelPro Transport
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#booking">Booking</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-2">
+          <a class="btn btn-primary" href="#booking" onclick="openBookingModal()">
+            <i class="fas fa-calendar me-2"></i>Book Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="transport-hero" id="home">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-content" data-aos="fade-right">
+          <div class="glass animate__animated animate__fadeInUp">
+            <h1 class="hero-title">
+              Journey With <span class="highlight">Comfort</span> & 
+              <span class="highlight">Confidence</span>
+            </h1>
+            <div class="typewriter-text" id="typewriter"></div>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-primary btn-lg px-4 py-3" onclick="openBookingModal()">
+                <i class="fas fa-ticket-alt me-2"></i>Book Transport
+              </button>
+              <button class="btn btn-outline-light btn-lg px-4 py-3" onclick="scrollToServices()">
+                <i class="fas fa-play-circle me-2"></i>Watch Demo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="counter-dashboard">
+          <div class="row text-center">
+            <div class="col-6 mb-4">
+              <div class="counter-item">
+                <div class="counter-number" data-count="50000">0+</div>
+                <p class="text-light mb-0">Happy Customers</p>
+              </div>
+            </div>
+            <div class="col-6 mb-4">
+              <div class="counter-item">
+                <div class="counter-number" data-count="1500">0+</div>
+                <p class="text-light mb-0">Vehicles</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="counter-item">
+                <div class="counter-number" data-count="99">0%</div>
+                <p class="text-light mb-0">On-Time Rate</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="counter-item">
+                <div class="counter-number" data-count="24">24/7</div>
+                <p class="text-light mb-0">Support</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5" id="services">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-4 fw-bold mb-3">Our Transport Services</h2>
+      <p class="lead text-muted">Choose from our wide range of premium transportation options</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in">
+        <div class="transport-card" onclick="selectService('Bus Booking')">
+          <div class="transport-card-content">
+            <div class="transport-icon">
+              <i class="fas fa-bus"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Bus Booking</h4>
+            <p class="text-muted mb-4">Luxury AC, Sleeper, and Volvo buses with premium amenities</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">From ₹499/day</span>
+              <span class="rating">
+                <i class="fas fa-star text-warning"></i> 4.8
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+        <div class="transport-card" onclick="selectService('Train Booking')">
+          <div class="transport-card-content">
+            <div class="transport-icon">
+              <i class="fas fa-train"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Train Booking</h4>
+            <p class="text-muted mb-4">Seamless railway reservations across all classes and routes</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">From ₹299</span>
+              <span class="rating">
+                <i class="fas fa-star text-warning"></i> 4.9
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+        <div class="transport-card" onclick="selectService('Flight Booking')">
+          <div class="transport-card-content">
+            <div class="transport-icon">
+              <i class="fas fa-plane"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Flight Booking</h4>
+            <p class="text-muted mb-4">Domestic & international flights with exclusive deals</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">Best Price Guarantee</span>
+              <span class="rating">
+                <i class="fas fa-star text-warning"></i> 4.7
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+        <div class="transport-card" onclick="selectService('Cab Rental')">
+          <div class="transport-card-content">
+            <div class="transport-icon">
+              <i class="fas fa-car"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Cab Rental</h4>
+            <p class="text-muted mb-4">Local & outstation cabs with professional drivers</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price-tag">From ₹12/km</span>
+              <span class="rating">
+                <i class="fas fa-star text-warning"></i> 4.8
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light" id="features">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-4 fw-bold mb-3">Why Choose Our Transport</h2>
+      <p class="lead text-muted">Experience premium transportation services</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-right">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h4 class="fw-bold mb-3">Safe & Secure</h4>
+          <p class="text-muted">Verified operators, insured vehicles, and trained drivers for maximum safety</p>
+          <ul class="list-unstyled">
+            <li><i class="fas fa-check-circle text-success me-2"></i> GPS Tracking</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i> 24/7 Emergency Support</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i> Verified Drivers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h4 class="fw-bold mb-3">On-Time Travel</h4>
+          <p class="text-muted">99% on-time performance with real-time tracking and notifications</p>
+          <ul class="list-unstyled">
+            <li><i class="fas fa-check-circle text-success me-2"></i> Real-time Tracking</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i> Live Updates</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i> Delay Protection</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-left">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h4 class="fw-bold mb-3">24x7 Support</h4>
+          <p class="text-muted">Dedicated customer support team available round the clock</p>
+          <ul class="list-unstyled">
+            <li><i class="fas fa-check-circle text-success me-2"></i> Multi-language Support</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i> Instant Booking</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i> Quick Resolution</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking Section -->
+<section class="py-5" id="booking">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+        <div class="booking-form-container">
+          <h3 class="fw-bold mb-4">Book Your Journey</h3>
+          <form id="bookingForm">
+            <div class="form-group-animated">
+              <label class="form-label">Journey Type</label>
+              <select class="form-control-animated" required>
+                <option value="">Select Journey Type</option>
+                <option>One Way</option>
+                <option>Round Trip</option>
+                <option>Multi-city</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group-animated">
+                  <label class="form-label">From</label>
+                  <input type="text" class="form-control-animated" placeholder="City or Airport" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-animated">
+                  <label class="form-label">To</label>
+                  <input type="text" class="form-control-animated" placeholder="City or Airport" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group-animated">
+                  <label class="form-label">Departure Date</label>
+                  <input type="date" class="form-control-animated" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-animated">
+                  <label class="form-label">Return Date</label>
+                  <input type="date" class="form-control-animated">
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group-animated">
+                  <label class="form-label">Transport Type</label>
+                  <select class="form-control-animated" required id="transportType">
+                    <option value="">Select Transport</option>
+                    <option>Bus</option>
+                    <option>Train</option>
+                    <option>Flight</option>
+                    <option>Cab</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-animated">
+                  <label class="form-label">Passengers</label>
+                  <input type="number" class="form-control-animated" min="1" max="10" value="1" required>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 py-3 mt-3">
+              <i class="fas fa-search me-2"></i>Check Availability & Prices
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="ps-lg-5">
+          <h2 class="display-5 fw-bold mb-4">Easy & Fast Booking</h2>
+          <p class="lead text-muted mb-4">Book your transportation in just 3 simple steps</p>
+          
+          <div class="timeline ps-4">
+            <div class="timeline-step mb-5">
+              <div class="timeline-step-number">1</div>
+              <h5 class="fw-bold mb-2">Select Your Route</h5>
+              <p class="text-muted">Choose your departure and destination cities</p>
+            </div>
+            <div class="timeline-step mb-5">
+              <div class="timeline-step-number">2</div>
+              <h5 class="fw-bold mb-2">Choose Transport</h5>
+              <p class="text-muted">Select from bus, train, flight, or cab options</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-step-number">3</div>
+              <h5 class="fw-bold mb-2">Confirm Booking</h5>
+              <p class="text-muted">Make payment and receive instant confirmation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-4 fw-bold mb-3">What Our Customers Say</h2>
+      <p class="lead text-muted">Join thousands of satisfied travelers</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="flip-left">
+        <div class="testimonial-card">
+          <div class="d-flex align-items-center mb-4">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="client-avatar me-3">
+            <div>
+              <h6 class="fw-bold mb-0">Rahul Sharma</h6>
+              <small class="text-muted">Business Traveler</small>
+            </div>
+          </div>
+          <p class="text-muted">"The airport transfer service was exceptional. Punctual, clean car, and polite driver. Highly recommended!"</p>
+          <div class="rating">
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+        <div class="testimonial-card">
+          <div class="d-flex align-items-center mb-4">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="client-avatar me-3">
+            <div>
+              <h6 class="fw-bold mb-0">Priya Patel</h6>
+              <small class="text-muted">Family Vacation</small>
+            </div>
+          </div>
+          <p class="text-muted">"Booked a luxury bus for our family trip. Comfortable seats, clean interior, and excellent service."</p>
+          <div class="rating">
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star-half-alt text-warning"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+        <div class="testimonial-card">
+          <div class="d-flex align-items-center mb-4">
+            <img src="https://randomuser.me/api/portraits/men/65.jpg" class="client-avatar me-3">
+            <div>
+              <h6 class="fw-bold mb-0">Amit Kumar</h6>
+              <small class="text-muted">Corporate Client</small>
+            </div>
+          </div>
+          <p class="text-muted">"Reliable service for our corporate travel needs. Professional drivers and well-maintained vehicles."</p>
+          <div class="rating">
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+            <i class="fas fa-star text-warning"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="display-4 fw-bold mb-3">Frequently Asked Questions</h2>
+          <p class="lead text-muted">Find answers to common questions</p>
+        </div>
+
+        <div class="faq-accordion" data-aos="fade-up">
+          <div class="accordion" id="faqAccordion">
+            <div class="card">
+              <div class="card-header" id="headingOne" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                <h6 class="mb-0">
+                  What documents do I need for booking?
+                  <i class="fas fa-chevron-down float-end"></i>
+                </h6>
+              </div>
+              <div id="collapseOne" class="collapse show" data-bs-parent="#faqAccordion">
+                <div class="card-body">
+                  For most bookings, you'll need a valid ID proof. For flights, passport and visa (if international) are required. For car rentals, a valid driving license is mandatory.
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" id="headingTwo" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                <h6 class="mb-0">
+                  Can I cancel or modify my booking?
+                  <i class="fas fa-chevron-down float-end"></i>
+                </h6>
+              </div>
+              <div id="collapseTwo" class="collapse" data-bs-parent="#faqAccordion">
+                <div class="card-body">
+                  Yes, most bookings can be modified or cancelled up to 24 hours before departure. Cancellation charges may apply based on the transport type and timing.
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" id="headingThree" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                <h6 class="mb-0">
+                  How do I track my vehicle?
+                  <i class="fas fa-chevron-down float-end"></i>
+                </h6>
+              </div>
+              <div id="collapseThree" class="collapse" data-bs-parent="#faqAccordion">
+                <div class="card-body">
+                  Real-time tracking is available through our mobile app or website. You'll receive a tracking link via SMS/email after booking confirmation.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="cta-section p-5" data-aos="zoom-in">
+      <div class="cta-content text-center">
+        <h2 class="display-4 fw-bold text-white mb-4">Ready to Travel?</h2>
+        <p class="lead text-white mb-5">Experience hassle-free transportation with our premium services</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <button class="btn btn-light btn-lg px-5 py-3" onclick="openBookingModal()">
+            <i class="fas fa-calendar-check me-2"></i>Book Now
+          </button>
+          <button class="btn btn-outline-light btn-lg px-5 py-3" onclick="callSupport()">
+            <i class="fas fa-phone me-2"></i>Call Support
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <h3 class="text-white mb-4">
+          <i class="fas fa-route me-2"></i>TravelPro Transport
+        </h3>
+        <p class="text-light">Your reliable partner for all transportation needs. Safe, comfortable, and on-time travel solutions since 2010.</p>
+        <div class="social-icons mt-4">
+          <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5 class="text-white mb-4">Quick Links</h5>
+        <ul class="list-unstyled footer-links">
+          <li class="mb-2"><a href="#home">Home</a></li>
+          <li class="mb-2"><a href="#services">Services</a></li>
+          <li class="mb-2"><a href="#features">Features</a></li>
+          <li class="mb-2"><a href="#booking">Booking</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="text-white mb-4">Contact Info</h5>
+        <ul class="list-unstyled text-light">
+          <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>123 Transport Street, Mumbai</li>
+          <li class="mb-2"><i class="fas fa-phone me-2"></i>+91 98765 43210</li>
+          <li class="mb-2"><i class="fas fa-envelope me-2"></i>transport@travelpro.com</li>
+          <li><i class="fas fa-clock me-2"></i>24/7 Customer Support</li>
+        </ul>
+      </div>
+      <div class="col-lg-3 mb-4">
+        <h5 class="text-white mb-4">Download Our App</h5>
+        <p class="text-light">Book transport on the go with our mobile app.</p>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-light btn-sm">
+            <i class="fab fa-apple me-2"></i>App Store
+          </button>
+          <button class="btn btn-outline-light btn-sm">
+            <i class="fab fa-google-play me-2"></i>Play Store
+          </button>
+        </div>
+      </div>
+    </div>
+    <hr class="bg-light">
+    <div class="row">
+      <div class="col-md-6">
+        <p class="mb-0 text-light">&copy; 2025 TravelPro Transport Services. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="mb-0 text-light">Making travel seamless and comfortable</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Booking Modal -->
+<div class="modal fade" id="bookingModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Quick Booking</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Quick booking form -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 100
+  });
+
+  // Initialize variables
+  let currentService = '';
+
+  // Hide loader
+  window.addEventListener('load', function() {
+    setTimeout(() => {
+      document.getElementById('loader').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('loader').style.display = 'none';
+      }, 500);
+    }, 1500);
+  });
+
+  // Typewriter effect
+  function initTypewriter() {
+    const element = document.getElementById('typewriter');
+    const texts = [
+      'Safe, comfortable, and on-time travel solutions',
+      'Book bus, train, flight, or cab in minutes',
+      '24/7 customer support for all your travel needs',
+      'Experience premium transportation services'
+    ];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    
+    function type() {
+      const currentText = texts[textIndex];
+      
+      if (isDeleting) {
+        element.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        element.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+      
+      if (!isDeleting && charIndex === currentText.length) {
+        isDeleting = true;
+        setTimeout(type, 2000);
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        setTimeout(type, 500);
+      } else {
+        setTimeout(type, isDeleting ? 30 : 80);
+      }
+    }
+    
+    setTimeout(type, 1000);
+  }
+
+  // Animate counters
+  function animateCounters() {
+    const counters = document.querySelectorAll('.counter-number');
+    counters.forEach(counter => {
+      const target = parseFloat(counter.getAttribute('data-count'));
+      const suffix = counter.textContent.replace(/[0-9.]/g, '');
+      let current = 0;
+      const increment = target / 100;
+      
+      const updateCounter = () => {
+        if (current < target) {
+          current += increment;
+          counter.textContent = suffix.includes('%') 
+            ? current.toFixed(1) + suffix
+            : Math.floor(current) + suffix;
+          setTimeout(updateCounter, 20);
+        } else {
+          counter.textContent = target + suffix;
+        }
+      };
+      
+      updateCounter();
+    });
+  }
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Select service
+  function selectService(service) {
+    currentService = service;
+    document.getElementById('transportType').value = service.split(' ')[0];
+    document.getElementById('bookingForm').scrollIntoView({ 
+      behavior: 'smooth' 
+    });
+  }
+
+  // Open booking modal
+  function openBookingModal() {
+    const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+    modal.show();
+  }
+
+  // Form submission
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Booking request submitted! Our team will contact you shortly with available options.');
+    this.reset();
+  });
+
+  // Scroll to services
+  function scrollToServices() {
+    document.getElementById('services').scrollIntoView({ 
+      behavior: 'smooth' 
+    });
+  }
+
+  // Call support
+  function callSupport() {
+    alert('Calling customer support: +91 98765 43210');
+  }
+
+  // Initialize on load
+  document.addEventListener('DOMContentLoaded', function() {
+    initTypewriter();
+    setTimeout(animateCounters, 1000);
+    
+    // Add hover effects to cards
+    const cards = document.querySelectorAll('.transport-card');
+    cards.forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-20px) scale(1.05)';
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+  });
+</script>
+</body>
+</html>

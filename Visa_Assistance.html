@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visa Assistance | TravelPro - Your Global Travel Partner</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #FF9800, #FF5722);
+      --secondary-gradient: linear-gradient(135deg, #2196F3, #03A9F4);
+      --accent-gradient: linear-gradient(135deg, #4CAF50, #8BC34A);
+      --dark-gradient: linear-gradient(135deg, #263238, #455A64);
+      --purple-gradient: linear-gradient(135deg, #9C27B0, #673AB7);
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+      --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+      --shadow-xl: 0 25px 50px rgba(0,0,0,0.2);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-gradient);
+      border-radius: 10px;
+    }
+
+    /* Floating Particles */
+    .floating-particle {
+      position: absolute;
+      background: rgba(255, 152, 0, 0.1);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 1rem 0;
+    }
+
+    .navbar.scrolled {
+      padding: 0.5rem 0;
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+    }
+
+    .navbar-brand::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 30px;
+      height: 3px;
+      background: var(--primary-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .navbar-brand:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .visa-hero {
+      min-height: 100vh;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 152, 0, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(33, 150, 243, 0.2) 0%, transparent 50%),
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover, cover, cover, cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: var(--glass-border);
+      border-radius: 30px;
+      padding: 3rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+      );
+      animation: shine 3s infinite linear;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, #FF9800);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      line-height: 1.2;
+    }
+
+    /* Animated Counter */
+    .counter-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .counter-box:hover {
+      transform: translateY(-10px);
+    }
+
+    .counter-number {
+      font-size: 3rem;
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    /* Service Cards */
+    .visa-card {
+      border: none;
+      border-radius: 25px;
+      background: #fff;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+
+    .visa-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--primary-gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .visa-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .visa-card:hover {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .visa-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .visa-card:hover .visa-icon {
+      transform: rotateY(180deg) scale(1.1);
+    }
+
+    .visa-icon::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: inherit;
+      opacity: 0.3;
+      filter: blur(10px);
+    }
+
+    /* Process Steps */
+    .process-container {
+      position: relative;
+    }
+
+    .process-container::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-gradient);
+      z-index: 1;
+    }
+
+    .step {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 20px;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.4s ease;
+      text-align: center;
+    }
+
+    .step:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: var(--primary-gradient);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: -45px auto 1rem;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 10px 20px rgba(255, 87, 34, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .step:hover .step-number {
+      transform: scale(1.2) rotate(360deg);
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: 
+        linear-gradient(135deg, rgba(255,152,0,0.9), rgba(255,87,34,0.9)),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      border-radius: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.1) 10px,
+        rgba(255,255,255,0.1) 20px
+      );
+      animation: slide 20s infinite linear;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100px); }
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Countries Grid */
+    .country-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .country-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .country-flag {
+      height: 150px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .country-flag::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--primary-gradient);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      margin: 2rem 0;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      background: var(--primary-gradient);
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-custom {
+      height: 12px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-gradient);
+      border-radius: 6px;
+      transition: width 1.5s ease;
+    }
+
+    /* FAQ Accordion */
+    .faq-card {
+      background: #fff;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .faq-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .faq-question {
+      padding: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+    }
+
+    .faq-answer {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .faq-card.active .faq-answer {
+      padding: 0 1.5rem 1.5rem;
+      max-height: 500px;
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: relative;
+      margin: 1rem;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      font-size: 5rem;
+      color: var(--primary-gradient);
+      opacity: 0.2;
+      font-family: Georgia, serif;
+    }
+
+    .client-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-gradient);
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 10px 30px rgba(255, 87, 34, 0.4);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 10px 30px rgba(255,87,34,0.4); }
+      50% { transform: scale(1.1); box-shadow: 0 15px 40px rgba(255,87,34,0.6); }
+      100% { transform: scale(1); box-shadow: 0 10px 30px rgba(255,87,34,0.4); }
+    }
+
+    .fab:hover {
+      transform: scale(1.2) rotate(180deg);
+    }
+
+    /* Form Styling */
+    .form-control-custom {
+      background: rgba(255,255,255,0.9);
+      border: 2px solid transparent;
+      border-radius: 15px;
+      padding: 1rem 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control-custom:focus {
+      background: white;
+      border-color: #FF9800;
+      box-shadow: 0 0 0 0.25rem rgba(255, 152, 0, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #263238 0%, #1a1a1a 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary-gradient);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .glass {
+        padding: 2rem;
+      }
+      
+      .timeline::before {
+        left: 30px;
+      }
+      
+      .timeline-dot {
+        left: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Particles Background -->
+<div id="particles"></div>
+
+<!-- Floating Action Button -->
+<div class="fab" onclick="openConsultationModal()">
+  <i class="fas fa-headset"></i>
+</div>
+
+
+
+
+<!-- Hero Section -->
+<section class="visa-hero d-flex align-items-center" id="home">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="glass animate__animated animate__fadeInUp">
+          <h1 class="hero-title mb-4">
+            Global Visa Assistance
+            <br><span style="font-size: 1.5rem;" class="typewriter"></span>
+          </h1>
+          <p class="lead mb-4">Professional visa processing with <span class="fw-bold">98.7% success rate</span>. Fast, reliable, and transparent service for all your travel needs.</p>
+          <div class="d-flex gap-3">
+            <button class="btn btn-warning btn-lg px-4 py-3" onclick="openConsultationModal()">
+              <i class="fas fa-paper-plane me-2"></i>Apply Now
+            </button>
+            <button class="btn btn-outline-light btn-lg px-4 py-3" onclick="scrollToServices()">
+              <i class="fas fa-play-circle me-2"></i>Watch Video
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="counter-box">
+              <div class="counter-number" data-count="150">0</div>
+              <p class="mb-0">Countries</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="counter-box">
+              <div class="counter-number" data-count="50000">0</div>
+              <p class="mb-0">Visas Processed</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="counter-box">
+              <div class="counter-number" data-count="98.7">0%</div>
+              <p class="mb-0">Success Rate</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="counter-box">
+              <div class="counter-number" data-count="24">0/7</div>
+              <p class="mb-0">Support</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-5" id="services">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-5 fw-bold mb-3">Comprehensive Visa Services</h2>
+      <p class="text-muted lead">Complete visa solutions for all your travel purposes</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="zoom-in">
+        <div class="visa-card h-100 p-4 text-center">
+          <div class="visa-icon" style="background: var(--primary-gradient)">
+            <i class="fas fa-plane"></i>
+          </div>
+          <h4 class="fw-bold mb-3">Tourist Visa</h4>
+          <p class="text-muted mb-4">Hassle-free tourist visa processing for dream vacations worldwide</p>
+          <div class="progress-container mb-3">
+            <div class="progress-label">
+              <span>Processing Time</span>
+              <span>5-7 Days</span>
+            </div>
+            <div class="progress-bar-custom">
+              <div class="progress-fill" style="width: 70%"></div>
+            </div>
+          </div>
+          <button class="btn btn-outline-warning w-100" onclick="selectService('Tourist Visa')">
+            Learn More
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+        <div class="visa-card h-100 p-4 text-center">
+          <div class="visa-icon" style="background: var(--secondary-gradient)">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <h4 class="fw-bold mb-3">Business Visa</h4>
+          <p class="text-muted mb-4">Corporate visa solutions for meetings, conferences & business travel</p>
+          <div class="progress-container mb-3">
+            <div class="progress-label">
+              <span>Processing Time</span>
+              <span>3-5 Days</span>
+            </div>
+            <div class="progress-bar-custom">
+              <div class="progress-fill" style="width: 85%"></div>
+            </div>
+          </div>
+          <button class="btn btn-outline-primary w-100" onclick="selectService('Business Visa')">
+            Learn More
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+        <div class="visa-card h-100 p-4 text-center">
+          <div class="visa-icon" style="background: var(--accent-gradient)">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h4 class="fw-bold mb-3">Student Visa</h4>
+          <p class="text-muted mb-4">End-to-end student visa assistance for global education opportunities</p>
+          <div class="progress-container mb-3">
+            <div class="progress-label">
+              <span>Processing Time</span>
+              <span>15-20 Days</span>
+            </div>
+            <div class="progress-bar-custom">
+              <div class="progress-fill" style="width: 60%"></div>
+            </div>
+          </div>
+          <button class="btn btn-outline-success w-100" onclick="selectService('Student Visa')">
+            Learn More
+          </button>
+        </div>
+      </div>
+
+      <!-- Additional Services -->
+      <div class="col-md-3 col-6" data-aos="fade-up">
+        <div class="visa-card p-3 text-center">
+          <div class="visa-icon" style="width: 60px; height: 60px; background: var(--purple-gradient)">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h6 class="fw-bold">Family Visa</h6>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="visa-card p-3 text-center">
+          <div class="visa-icon" style="width: 60px; height: 60px; background: var(--dark-gradient)">
+            <i class="fas fa-stethoscope"></i>
+          </div>
+          <h6 class="fw-bold">Medical Visa</h6>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="visa-card p-3 text-center">
+          <div class="visa-icon" style="width: 60px; height: 60px; background: var(--primary-gradient)">
+            <i class="fas fa-gavel"></i>
+          </div>
+          <h6 class="fw-bold">Work Visa</h6>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="visa-card p-3 text-center">
+          <div class="visa-icon" style="width: 60px; height: 60px; background: var(--secondary-gradient)">
+            <i class="fas fa-retweet"></i>
+          </div>
+          <h6 class="fw-bold">Visa Extension</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process Timeline -->
+<section class="py-5 bg-light" id="process">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-5 fw-bold mb-3">Simple 4-Step Process</h2>
+      <p class="text-muted lead">Our streamlined visa application journey</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="timeline">
+          <div class="row">
+            <div class="col-md-6" data-aos="fade-right">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="step">
+                  <div class="step-number">01</div>
+                  <h4 class="fw-bold">Free Consultation</h4>
+                  <p class="text-muted">Our experts analyze your profile and suggest the best visa options</p>
+                  <ul class="text-start">
+                    <li>Eligibility Check</li>
+                    <li>Document Checklist</li>
+                    <li>Timeline Estimate</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-left">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="step">
+                  <div class="step-number">02</div>
+                  <h4 class="fw-bold">Documentation</h4>
+                  <p class="text-muted">We handle all paperwork and documentation professionally</p>
+                  <ul class="text-start">
+                    <li>Document Preparation</li>
+                    <li>Application Form Filling</li>
+                    <li>Translation & Notarization</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-right">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="step">
+                  <div class="step-number">03</div>
+                  <h4 class="fw-bold">Submission & Follow-up</h4>
+                  <p class="text-muted">We submit your application and handle all embassy communications</p>
+                  <ul class="text-start">
+                    <li>Appointment Booking</li>
+                    <li>Biometric Assistance</li>
+                    <li>Status Tracking</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6" data-aos="fade-left">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="step">
+                  <div class="step-number">04</div>
+                  <h4 class="fw-bold">Visa Approval</h4>
+                  <p class="text-muted">Receive your visa with our post-approval support</p>
+                  <ul class="text-start">
+                    <li>Visa Collection</li>
+                    <li>Travel Planning</li>
+                    <li>Post-Visa Support</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Countries -->
+<section class="py-5" id="countries">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-5 fw-bold mb-3">Popular Destinations</h2>
+      <p class="text-muted lead">Visa assistance for top travel destinations</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-3 col-6" data-aos="flip-left">
+        <div class="country-card text-center">
+          <div class="country-flag" style="background-image: url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da')"></div>
+          <div class="p-3">
+            <h6 class="fw-bold mb-1">United States</h6>
+            <small class="text-muted">Processing: 10-15 Days</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="flip-left" data-aos-delay="100">
+        <div class="country-card text-center">
+          <div class="country-flag" style="background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad')"></div>
+          <div class="p-3">
+            <h6 class="fw-bold mb-1">United Kingdom</h6>
+            <small class="text-muted">Processing: 8-12 Days</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="flip-left" data-aos-delay="200">
+        <div class="country-card text-center">
+          <div class="country-flag" style="background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34')"></div>
+          <div class="p-3">
+            <h6 class="fw-bold mb-1">France</h6>
+            <small class="text-muted">Processing: 5-7 Days</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6" data-aos="flip-left" data-aos-delay="300">
+        <div class="country-card text-center">
+          <div class="country-flag" style="background-image: url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29')"></div>
+          <div class="p-3">
+            <h6 class="fw-bold mb-1">Australia</h6>
+            <small class="text-muted">Processing: 15-20 Days</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <h2 class="display-5 fw-bold mb-3">Frequently Asked Questions</h2>
+          <p class="text-muted lead">Get answers to common visa questions</p>
+        </div>
+
+        <div class="faq-container">
+          <div class="faq-card" data-aos="fade-up">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h6 class="mb-0">What documents are required for a tourist visa?</h6>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p class="text-muted mb-0">Typically you need passport, photographs, bank statements, travel itinerary, hotel bookings, and travel insurance. Specific requirements vary by country.</p>
+            </div>
+          </div>
+
+          <div class="faq-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h6 class="mb-0">How long does the visa process take?</h6>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p class="text-muted mb-0">Processing time varies from 3-20 days depending on the country and visa type. We provide accurate timelines after reviewing your application.</p>
+            </div>
+          </div>
+
+          <div class="faq-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+              <h6 class="mb-0">What is your success rate?</h6>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p class="text-muted mb-0">We maintain a 98.7% success rate through thorough document verification, experienced consultants, and proper guidance throughout the process.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" id="consultation">
+  <div class="container">
+    <div class="cta-section p-5" data-aos="zoom-in">
+      <div class="cta-content text-center">
+        <h2 class="display-5 fw-bold text-white mb-4">Ready to Start Your Journey?</h2>
+        <p class="lead text-white mb-5">Get free consultation from our visa experts today!</p>
+        
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-lg" data-aos="fade-up">
+              <div class="card-body p-4">
+                <form id="consultationForm">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <input type="text" class="form-control-custom" placeholder="Full Name" required>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="email" class="form-control-custom" placeholder="Email Address" required>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="tel" class="form-control-custom" placeholder="Phone Number" required>
+                    </div>
+                    <div class="col-md-6">
+                      <select class="form-control-custom" required>
+                        <option value="">Select Visa Type</option>
+                        <option>Tourist Visa</option>
+                        <option>Business Visa</option>
+                        <option>Student Visa</option>
+                        <option>Work Visa</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <textarea class="form-control-custom" rows="3" placeholder="Tell us about your requirements"></textarea>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-warning btn-lg w-100">
+                        <i class="fas fa-paper-plane me-2"></i>Get Free Consultation
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <h3 class="text-white mb-4">
+          <i class="fas fa-passport me-2"></i>TravelPro Visa
+        </h3>
+        <p class="text-light">Your trusted partner for global visa solutions. Making international travel accessible and hassle-free since 2005.</p>
+        <div class="social-icons mt-4">
+          <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5 class="text-white mb-4">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#home" class="text-light text-decoration-none mb-2 d-block">Home</a></li>
+          <li><a href="#services" class="text-light text-decoration-none mb-2 d-block">Services</a></li>
+          <li><a href="#process" class="text-light text-decoration-none mb-2 d-block">Process</a></li>
+          <li><a href="#contact" class="text-light text-decoration-none mb-2 d-block">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4">
+        <h5 class="text-white mb-4">Contact Info</h5>
+        <ul class="list-unstyled text-light">
+          <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>123 Visa Street, Mumbai</li>
+          <li class="mb-2"><i class="fas fa-phone me-2"></i>+91 98765 43210</li>
+          <li class="mb-2"><i class="fas fa-envelope me-2"></i>visa@travelpro.com</li>
+          <li><i class="fas fa-clock me-2"></i>Mon-Sat: 9AM - 7PM</li>
+        </ul>
+      </div>
+      <div class="col-lg-3 mb-4">
+        <h5 class="text-white mb-4">Newsletter</h5>
+        <p class="text-light">Subscribe for visa updates and travel tips.</p>
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="Your email">
+          <button class="btn btn-warning" type="button">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <hr class="bg-light">
+    <div class="row">
+      <div class="col-md-6">
+        <p class="mb-0 text-light">&copy; 2025 TravelPro Visa Services. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="mb-0 text-light">Making global travel accessible</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Consultation Modal -->
+<div class="modal fade" id="consultationModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Free Visa Consultation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Form content will be here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 100
+  });
+
+  // Create floating particles
+  function createParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'floating-particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.width = Math.random() * 20 + 5 + 'px';
+      particle.style.height = particle.style.width;
+      particle.style.animation = `float ${Math.random() * 10 + 10}s infinite ease-in-out`;
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      container.appendChild(particle);
+    }
+  }
+
+  // Animate counters
+  function animateCounters() {
+    const counters = document.querySelectorAll('.counter-number');
+    counters.forEach(counter => {
+      const target = parseFloat(counter.getAttribute('data-count'));
+      const suffix = counter.textContent.replace(/[0-9.]/g, '');
+      let current = 0;
+      const increment = target / 100;
+      
+      const updateCounter = () => {
+        if (current < target) {
+          current += increment;
+          counter.textContent = suffix.includes('%') 
+            ? current.toFixed(1) + suffix
+            : Math.floor(current) + suffix;
+          setTimeout(updateCounter, 20);
+        } else {
+          counter.textContent = target + suffix;
+        }
+      };
+      
+      updateCounter();
+    });
+  }
+
+  // Typewriter effect
+  function initTypewriter() {
+    const element = document.querySelector('.typewriter');
+    const texts = [
+      'Fast Processing',
+      '98.7% Success Rate',
+      '150+ Countries',
+      'Expert Guidance'
+    ];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    
+    function type() {
+      const currentText = texts[textIndex];
+      
+      if (isDeleting) {
+        element.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        element.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+      
+      if (!isDeleting && charIndex === currentText.length) {
+        isDeleting = true;
+        setTimeout(type, 2000);
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        setTimeout(type, 500);
+      } else {
+        setTimeout(type, isDeleting ? 50 : 100);
+      }
+    }
+    
+    setTimeout(type, 1000);
+  }
+
+  // FAQ toggle
+  function toggleFAQ(element) {
+    const faqCard = element.closest('.faq-card');
+    faqCard.classList.toggle('active');
+    const icon = element.querySelector('i');
+    icon.classList.toggle('fa-chevron-down');
+    icon.classList.toggle('fa-chevron-up');
+  }
+
+  // Open consultation modal
+  function openConsultationModal() {
+    const modal = new bootstrap.Modal(document.getElementById('consultationModal'));
+    modal.show();
+  }
+
+  // Select service
+  function selectService(service) {
+    alert(`You selected: ${service}\nOur expert will contact you shortly!`);
+    openConsultationModal();
+  }
+
+  // Form submission
+  document.getElementById('consultationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you! Our visa expert will contact you within 24 hours.');
+    this.reset();
+  });
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Scroll to services
+  function scrollToServices() {
+    document.getElementById('services').scrollIntoView({ 
+      behavior: 'smooth' 
+    });
+  }
+
+  // Initialize on load
+  document.addEventListener('DOMContentLoaded', function() {
+    createParticles();
+    initTypewriter();
+    setTimeout(animateCounters, 1000);
+    
+    // Animate progress bars
+    gsap.from('.progress-fill', {
+      width: 0,
+      duration: 2,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: '.progress-fill',
+        start: "top 80%",
+      }
+    });
+  });
+</script>
+</body>
+</html>
